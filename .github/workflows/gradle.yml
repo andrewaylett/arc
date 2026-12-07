@@ -73,6 +73,6 @@ jobs:
       uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       with:
         fetch-depth: 0 # so we can work out our version correctly
-    - uses: andrewaylett/pre-commit-action@1cddacb0aba1ab357021b8348e6e8bf58a9b96a9 # v4
+    - uses: andrewaylett/pre-commit-action@ff68e241ac52fd9040e75e9de487e10946e2b2c6 # v4
       with:
         extra_args: '--all-files --hook-stage pre-merge-commit'
