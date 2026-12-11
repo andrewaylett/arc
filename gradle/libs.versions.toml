@@ -1,7 +1,7 @@
 [versions]
 arcmutate = "1.2.2"
 checkerframework = "3.49.5"
-checkstyle = "11.0.1"
+checkstyle = "11.1.0"
 guava = { prefer = "33.7.2-jre" }
 hamcrest = "3.0"
 jetbrains = "26.0.2-1"
