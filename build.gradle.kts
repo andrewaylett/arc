@@ -13,7 +13,7 @@ plugins {
   id("org.checkerframework") version "0.6.61"
   id("com.diffplug.spotless") version "7.2.1"
   checkstyle
-  id("info.solidsoft.pitest") version "1.15.0"
+  id("info.solidsoft.pitest") version "1.19.0"
   id("com.groupcdg.pitest.github") version "1.0.7"
   id("com.github.spotbugs") version "6.5.15"
   id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
