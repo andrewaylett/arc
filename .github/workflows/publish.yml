@@ -17,6 +17,7 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         fetch-depth: 0 # so we can work out our version correctly
+        persist-credentials: false
 
     - name: Validate Gradle Wrapper
       uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
@@ -28,6 +29,7 @@ jobs:
         build-scan-publish: 'true'
         build-scan-terms-of-use-agree: 'yes'
         build-scan-terms-of-use-url: https://gradle.com/help/legal-terms-of-use
+        cache-disabled: true
 
     - name: Publish to GitHub Packages
       run: ./gradlew publishMavenJavaPublicationToGitHubPackagesRepository
