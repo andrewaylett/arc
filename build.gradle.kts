@@ -1,7 +1,7 @@
 @file:Suppress("UnstableApiUsage")
 
 import okio.ByteString.Companion.decodeBase64
-import org.checkerframework.gradle.plugin.CheckerFrameworkExtension
+import org.checkerframework.plugin.gradle.CheckerFrameworkExtension
 
 plugins {
   `java-library`
@@ -10,7 +10,7 @@ plugins {
   signing
   id("eu.aylett.conventions") version "0.7.1"
   id("eu.aylett.plugins.version") version "0.7.1"
-  id("org.checkerframework") version "0.6.61"
+  id("org.checkerframework") version "1.0.2"
   id("com.diffplug.spotless") version "7.2.1"
   checkstyle
   id("info.solidsoft.pitest") version "1.19.0"
@@ -80,6 +80,7 @@ testing {
 aylett { jvm { jvmVersion = 21 } }
 
 configure<CheckerFrameworkExtension> {
+  version = libs.versions.checkerframework.get()
   extraJavacArgs =
       listOf(
           // "-AcheckPurityAnnotations",
@@ -282,11 +283,3 @@ val printReadmeDemo by
         }
       }
     }
-
-tasks.withType<JavaCompile>().configureEach {
-  // Checker Framework 3.55 also needs javac's parser package; the Gradle plugin doesn't export it
-  // yet.
-  options.forkOptions.jvmArgs =
-      (options.forkOptions.jvmArgs ?: emptyList()) +
-          "--add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED"
-}
