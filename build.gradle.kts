@@ -42,6 +42,8 @@ dependencies {
   testImplementation(libs.mockito)
 
   checkerFramework(libs.checkerframework)
+  compileOnly(libs.checkerframework.qual)
+  testCompileOnly(libs.checkerframework.qual)
 
   pitest(libs.arcmutate.base)
   pitest(libs.logback.classic)
@@ -68,7 +70,9 @@ testing {
     val test by
         getting(JvmTestSuite::class) {
           // Use JUnit Jupiter test framework
-          useJUnitJupiter(internal.dependencies.find { it.group == "org.junit.jupiter" }!!.version)
+          useJUnitJupiter(
+              internal.dependencies.find { it.group == "org.junit.jupiter" }!!.version!!,
+          )
         }
   }
 }
