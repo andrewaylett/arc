@@ -11,7 +11,7 @@ plugins {
   id("eu.aylett.conventions") version "0.7.1"
   id("eu.aylett.plugins.version") version "0.7.1"
   id("org.checkerframework") version "0.6.61"
-  id("com.diffplug.spotless") version "7.2.1"
+  id("com.diffplug.spotless") version "8.12.0"
   checkstyle
   id("info.solidsoft.pitest") version "1.19.0"
   id("com.groupcdg.pitest.github") version "1.0.7"
@@ -161,28 +161,26 @@ pitest {
 
 val pitestReportLocation: Provider<Directory> = project.layout.buildDirectory.dir("reports/pitest")
 
-val printPitestReportLocation by
-    tasks.registering {
-      group = "verification"
-      val location = pitestReportLocation.map { it.file("index.html") }
-      doLast { println("Pitest report: file://${location.get()}") }
-    }
+val printPitestReportLocation by tasks.registering {
+  group = "verification"
+  val location = pitestReportLocation.map { it.file("index.html") }
+  doLast { println("Pitest report: file://${location.get()}") }
+}
 
 tasks.named("pitest").configure { finalizedBy(printPitestReportLocation) }
 
-val checkPublishVersion by
-    tasks.registering {
-      doNotTrackState("Either does nothing or fails the build")
-      doFirst {
-        val versionDetails = aylett.versions.versionDetails()
-        if (!versionDetails.isCleanTag) {
-          logger.error("Version details is {}", versionDetails)
-          throw IllegalStateException(
-              "Can't publish a library with a version (${versionDetails.version}) that's not a clean tag",
-          )
-        }
-      }
+val checkPublishVersion by tasks.registering {
+  doNotTrackState("Either does nothing or fails the build")
+  doFirst {
+    val versionDetails = aylett.versions.versionDetails()
+    if (!versionDetails.isCleanTag) {
+      logger.error("Version details is {}", versionDetails)
+      throw IllegalStateException(
+          "Can't publish a library with a version (${versionDetails.version}) that's not a clean tag",
+      )
     }
+  }
+}
 
 tasks.withType<PublishToMavenRepository>().configureEach { dependsOn(checkPublishVersion) }
 
@@ -250,38 +248,36 @@ signing {
 }
 
 @Suppress("unused")
-val printCurrentVersion by
-    tasks.registering {
-      group = "version"
-      doLast { println(versionDetails.lastTag) }
-    }
+val printCurrentVersion by tasks.registering {
+  group = "version"
+  doLast { println(versionDetails.lastTag) }
+}
 
 @Suppress("unused")
-val printReadmeDemo by
-    tasks.registering {
-      group = "documentation"
-      doLast {
-        val testFile = projectDir.resolve("src/test/java/eu/aylett/arc/ReadmeTest.java")
-        var skipNext = false
-        for (line in testFile.readLines()) {
-          if (skipNext) {
-            skipNext = false
-          } else if (line.contains('*')) {
-            // Skip license comment
-            continue
-          } else if (line.startsWith("package")) {
-            skipNext = true
-          } else if (line.startsWith("import")) {
-            println("import eu.aylett.arc.Arc;")
-          } else if (line.contains("@Test")) {
-            println("  public static void main(String[] args) {")
-            skipNext = true
-          } else {
-            println(line)
-          }
-        }
+val printReadmeDemo by tasks.registering {
+  group = "documentation"
+  doLast {
+    val testFile = projectDir.resolve("src/test/java/eu/aylett/arc/ReadmeTest.java")
+    var skipNext = false
+    for (line in testFile.readLines()) {
+      if (skipNext) {
+        skipNext = false
+      } else if (line.contains('*')) {
+        // Skip license comment
+        continue
+      } else if (line.startsWith("package")) {
+        skipNext = true
+      } else if (line.startsWith("import")) {
+        println("import eu.aylett.arc.Arc;")
+      } else if (line.contains("@Test")) {
+        println("  public static void main(String[] args) {")
+        skipNext = true
+      } else {
+        println(line)
       }
     }
+  }
+}
 
 tasks.withType<JavaCompile>().configureEach {
   // Checker Framework 3.55 also needs javac's parser package; the Gradle plugin doesn't export it
