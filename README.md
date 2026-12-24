@@ -41,7 +41,7 @@ dependencies {
     implementation 'eu.aylett.arc:arc:0.1.0'
 }
 ```
-<!-- [[[end]]] -->
+<!-- [[[end]]] (sum: 1epXz8ykN+) -->
 
 Build yourself a suitable cache:
 
@@ -67,4 +67,4 @@ public class ReadmeTest {
   }
 }
 ```
-<!-- [[[end]]] -->
+<!-- [[[end]]] (sum: yvf1RNyXaY) -->
